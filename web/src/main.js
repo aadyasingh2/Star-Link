@@ -1144,12 +1144,18 @@ function setupInterface() {
   document.querySelector('#time-slider').addEventListener('input', (event) => {
     setSimulationTime(Number(event.target.value));
   });
-  for (const input of [document.querySelector('#path-source'), document.querySelector('#path-target')]) {
-    input.addEventListener('input', () => {
-      sceneDirty = true;
-      refreshPathExplorer();
-    });
-  }
+  const sourceInput = document.querySelector('#path-source');
+  sourceInput.addEventListener('input', () => {
+    state.pathSource = sourceInput.value;
+    sceneDirty = true;
+    refreshPathExplorer();
+  });
+  const targetInput = document.querySelector('#path-target');
+  targetInput.addEventListener('input', () => {
+    state.pathTarget = targetInput.value;
+    sceneDirty = true;
+    refreshPathExplorer();
+  });
   document.querySelectorAll('.path-tab').forEach((button) => {
     button.addEventListener('click', () => {
       state.pathSort = button.dataset.sort;
