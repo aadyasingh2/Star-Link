@@ -6,7 +6,7 @@ import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import './style.css';
 
-const DATA_ROOT = '/data/';
+const DATA_ROOT = `${import.meta.env.BASE_URL}data/`;
 const EARTH_RADIUS_KM = 6371;
 const EARTH_SCALE = 1 / 1000;
 const FADE_SECONDS = 0.5;
@@ -118,7 +118,7 @@ scene.add(rimLight);
 
 const earthGeometry = new THREE.SphereGeometry(EARTH_RADIUS_KM * EARTH_SCALE, 96, 64);
 const textureLoader = new THREE.TextureLoader();
-const earthTexture = textureLoader.load('/textures/blue-marble.png');
+const earthTexture = textureLoader.load(`${import.meta.env.BASE_URL}textures/blue-marble.png`);
 earthTexture.colorSpace = THREE.SRGBColorSpace;
 earthTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const earthMaterial = new THREE.MeshStandardMaterial({
@@ -619,18 +619,17 @@ function renderPathCards(context) {
     });
   });
   const oracleDelay = context.routeSample.delay_ms[routeNames.indexOf('Oracle')];
-  comparison.innerHTML = `<span class="eyebrow">ORACLE COMPARISON</span><div class="comparison-items">${
-    routeNames.filter((name) => name !== 'Oracle').map((name) => {
-      const delay = context.routeSample.delay_ms[routeNames.indexOf(name)];
-      const difference = Number.isFinite(delay) && Number.isFinite(oracleDelay)
-        ? `${(delay - oracleDelay).toFixed(3)} ms`
-        : '—';
-      const stretch = Number.isFinite(delay) && Number.isFinite(oracleDelay) && oracleDelay !== 0
-        ? `${(delay / oracleDelay).toFixed(3)}×`
-        : '—';
-      return `<span><i class="route-color" style="--route-color:${routeColours[name]}"></i>${escapeHtml(name)} <b>Δ ${difference}</b> <small>${stretch}</small></span>`;
-    }).join('')
-  }</div>`;
+  comparison.innerHTML = `<span class="eyebrow">ORACLE COMPARISON</span><div class="comparison-items">${routeNames.filter((name) => name !== 'Oracle').map((name) => {
+    const delay = context.routeSample.delay_ms[routeNames.indexOf(name)];
+    const difference = Number.isFinite(delay) && Number.isFinite(oracleDelay)
+      ? `${(delay - oracleDelay).toFixed(3)} ms`
+      : '—';
+    const stretch = Number.isFinite(delay) && Number.isFinite(oracleDelay) && oracleDelay !== 0
+      ? `${(delay / oracleDelay).toFixed(3)}×`
+      : '—';
+    return `<span><i class="route-color" style="--route-color:${routeColours[name]}"></i>${escapeHtml(name)} <b>Δ ${difference}</b> <small>${stretch}</small></span>`;
+  }).join('')
+    }</div>`;
 }
 
 function renderRouteEventStrip(context) {
