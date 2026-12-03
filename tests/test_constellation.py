@@ -21,6 +21,13 @@ def test_orbital_period(config):
     expected_t = 2 * np.pi * np.sqrt((a**3) / mu)
     assert np.isclose(constellation.period_s, expected_t)
 
+def test_unsupported_simulation_timestep_is_rejected(config):
+    config['simulation']['timestep_s'] = 0.5
+    constellation = Constellation(config)
+
+    with pytest.raises(ValueError, match='currently require 1.0-second snapshots'):
+        TopologySeries(config, constellation)
+
 def test_intra_plane_distances_constant(config):
     constellation = Constellation(config)
     ts = TopologySeries(config, constellation)

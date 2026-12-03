@@ -128,7 +128,7 @@ A live backend would only be needed if the site must launch simulations on deman
 | Key | Meaning |
 |---|---|
 | `constellation.*` | 24 planes x 22 satellites, 550 km, 53 degrees, phasing 1, ISL range 3000 km, minimum elevation 25 degrees, inter-plane ISL latitude cutoff 45 degrees |
-| `simulation.*` | step 1 s, seed 42 |
+| `simulation.*` | fixed 1 s topology/routing step (other values are rejected), seed 42 |
 | `routing.detection_delay_s` | time for a router to notice a link change (0.1 s) |
 | `routing.lsa_processing_delay_ms`, `dv_processing_delay_ms` | per-hop processing delay (1 ms each) |
 | `routing.spf_holddown_s` | Link State SPF hold-down (1 s) |

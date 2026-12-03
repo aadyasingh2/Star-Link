@@ -34,6 +34,11 @@ class TopologySeries:
         self.config = config
         self.constellation = constellation
         self.dt = config['simulation']['timestep_s']
+        if self.dt != 1.0:
+            raise ValueError(
+                'Unsupported simulation timestep_s; topology and routing '
+                'currently require 1.0-second snapshots.'
+            )
         self.duration = config['simulation']['duration_s']
         
         self.isl_max_range = config['constellation']['isl_max_range_km']
