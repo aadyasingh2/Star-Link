@@ -28,7 +28,7 @@ Requires Python 3.11 or newer. The web app also needs Node.js 18 or newer.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install .
 ```
 
 On Linux or macOS, activate with `source .venv/bin/activate`.
