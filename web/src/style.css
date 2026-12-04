@@ -218,8 +218,9 @@ h1 { margin: 6px 0 0; color: #ecf2f4; font: 500 15px var(--mono); letter-spacing
 .path-note { margin: -5px 0 0; color: #82909b; font-size: 9px; line-height: 1.45; }
 .path-endpoints { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .path-endpoints label { display: grid; gap: 6px; color: #82909b; font: 8px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
-.path-endpoints input { min-width: 0; padding: 8px 9px; border: 1px solid rgba(255,255,255,0.09); border-radius: 7px; outline: none; color: #e5ebef; background: rgba(255,255,255,0.035); font: 10px var(--mono); }
-.path-endpoints input:focus { border-color: rgba(34,211,238,0.45); }
+.path-endpoints select { width: 100%; min-width: 0; padding: 8px 9px; border: 1px solid rgba(255,255,255,0.09); border-radius: 7px; outline: none; color: #e5ebef; background: rgba(255,255,255,0.035); color-scheme: dark; font: 10px var(--mono); cursor: pointer; }
+.path-endpoints select:focus { border-color: rgba(34,211,238,0.45); }
+.path-endpoints option { color: #e5ebef; background: #111923; }
 .reverse-toggle { display: flex; align-items: center; gap: 7px; color: #a9b5bd; font-size: 10px; }
 .reverse-toggle input, .route-visibility input { accent-color: var(--cyan); }
 .path-cards { display: grid; gap: 8px; min-height: 0; overflow-y: auto; padding-right: 3px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.13) transparent; }

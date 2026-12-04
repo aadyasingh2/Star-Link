@@ -251,12 +251,9 @@
           <p class="path-note" title="These tabs only sort the exported router results; they do not recompute paths.">
             5 ground stations only; routes.json contains 10 station pairs. Tabs sort results only.
           </p>
-          <datalist id="station-options"></datalist>
           <div class="path-endpoints">
-            <label>Source<input id="path-source" list="station-options" autocomplete="off" value="Chennai"
-                aria-label="Source ground station" /></label>
-            <label>Target<input id="path-target" list="station-options" autocomplete="off" value="London"
-                aria-label="Target ground station" /></label>
+            <label>Source<select id="path-source" aria-label="Source ground station"></select></label>
+            <label>Target<select id="path-target" aria-label="Target ground station"></select></label>
           </div>
           <label class="reverse-toggle"><input id="path-reverse" type="checkbox" /> <span>Show reverse
               path</span></label>

@@ -1089,10 +1089,15 @@ function setupInterface() {
   document.querySelectorAll('.station-row').forEach((button) => {
     button.addEventListener('click', () => showInspector(Number(button.dataset.nodeIndex)));
   });
-  document.querySelector('#station-options').innerHTML = stationNodes
-    .map((station) => `<option value="${escapeHtml(station.name)}"></option>`).join('');
-  document.querySelector('#path-source').value = state.pathSource;
-  document.querySelector('#path-target').value = state.pathTarget;
+  const stationOptions = stationNodes
+    .map((station) => `<option value="${escapeHtml(station.name)}">${escapeHtml(station.name)}</option>`)
+    .join('');
+  const sourceSelect = document.querySelector('#path-source');
+  const targetSelect = document.querySelector('#path-target');
+  sourceSelect.innerHTML = stationOptions;
+  targetSelect.innerHTML = stationOptions;
+  sourceSelect.value = state.pathSource;
+  targetSelect.value = state.pathTarget;
   document.querySelectorAll('.nav-item').forEach((button) => {
     button.addEventListener('click', () => {
       state.activeView = button.dataset.view;
@@ -1144,15 +1149,13 @@ function setupInterface() {
   document.querySelector('#time-slider').addEventListener('input', (event) => {
     setSimulationTime(Number(event.target.value));
   });
-  const sourceInput = document.querySelector('#path-source');
-  sourceInput.addEventListener('input', () => {
-    state.pathSource = sourceInput.value;
+  sourceSelect.addEventListener('change', () => {
+    state.pathSource = sourceSelect.value;
     sceneDirty = true;
     refreshPathExplorer();
   });
-  const targetInput = document.querySelector('#path-target');
-  targetInput.addEventListener('input', () => {
-    state.pathTarget = targetInput.value;
+  targetSelect.addEventListener('change', () => {
+    state.pathTarget = targetSelect.value;
     sceneDirty = true;
     refreshPathExplorer();
   });
